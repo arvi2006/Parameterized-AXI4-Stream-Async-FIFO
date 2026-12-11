@@ -187,7 +187,7 @@ Parameterized-AXI4-Stream-Async-FIFO/
 │   └── timing.xdc
 │
 ├── docs/
-│   ├── simulation_waveform.png
+│   ├── waveform.png
 │   ├── timing_summary.png
 │   └── cdc_report.png
 │
@@ -272,7 +272,7 @@ Implementation and verification reports are available in the `docs/` directory.
 
 Demonstrates asynchronous write and read operations, AXI4-Stream handshaking, and randomized downstream backpressure.
 
-![Behavioral Simulation Waveform](docs/simulation_waveform.png)
+![Behavioral Simulation Waveform](docs/waveform.png)
 
 ### Post-Implementation Timing Summary
 
