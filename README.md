@@ -79,19 +79,19 @@ The design consists of independent write and read clock domains connected throug
 
 ## 3. Design Specifications
 
-| Parameter          | Value          |
-| ------------------ | -------------- |
-| HDL                | Verilog        |
-| Data Width         | 32 bits        |
-| FIFO Depth         | 16 words       |
-| Address Width      | 4 bits         |
-| Pointer Width      | 5 bits         |
-| Write Clock        | 100 MHz        |
-| Read Clock         | 66.67 MHz      |
-| Interface Standard | AXI4-Stream    |
-| FPGA Family        | Xilinx Artix-7 |
-| Design Tool        | Xilinx Vivado  |
-| Simulation Tool    | Vivado XSim    |
+| Parameter | Value |
+|---|---|
+| HDL | Verilog |
+| Data Width | 32 bits |
+| FIFO Depth | 16 words |
+| Address Width | 4 bits |
+| Pointer Width | 5 bits |
+| Write Clock | 100 MHz |
+| Read Clock | 66.67 MHz |
+| Interface Standard | AXI4-Stream |
+| FPGA Family | Xilinx Artix-7 |
+| Design Tool | Xilinx Vivado |
+| Simulation Tool | Vivado XSim |
 
 The FIFO depth is configurable using:
 
@@ -137,14 +137,14 @@ These attributes help Vivado identify and optimize synchronizer registers during
 
 The FIFO supports standard AXI4-Stream ready/valid handshaking.
 
-| Signal          | Direction | Description                            |
-| --------------- | --------- | -------------------------------------- |
-| `s_axis_tdata`  | Input     | Incoming data                          |
-| `s_axis_tvalid` | Input     | Indicates valid input data             |
-| `s_axis_tready` | Output    | Indicates FIFO can accept data         |
-| `m_axis_tdata`  | Output    | FIFO output data                       |
-| `m_axis_tvalid` | Output    | Indicates valid output data            |
-| `m_axis_tready` | Input     | Indicates downstream receiver is ready |
+| Signal | Direction | Description |
+|---|---|---|
+| `s_axis_tdata` | Input | Incoming data |
+| `s_axis_tvalid` | Input | Indicates valid input data |
+| `s_axis_tready` | Output | Indicates FIFO can accept data |
+| `m_axis_tdata` | Output | FIFO output data |
+| `m_axis_tvalid` | Output | Indicates valid output data |
+| `m_axis_tready` | Input | Indicates downstream receiver is ready |
 
 ### Write Interface
 
@@ -169,7 +169,7 @@ This handshake mechanism ensures reliable data transfer while supporting downstr
 ## 6. Repository Structure
 
 ```text
-axi4-stream-async-fifo/
+Parameterized-AXI4-Stream-Async-FIFO/
 │
 ├── rtl/
 │   ├── axi_async_fifo_top.v
@@ -212,13 +212,13 @@ A self-checking Verilog testbench was developed with:
 
 ### Simulation Results
 
-| Verification Metric         | Result     |
-| --------------------------- | ---------- |
-| Total Words Transferred     | 40         |
-| Successfully Verified Words | 40         |
-| Data Mismatches             | 0          |
-| Simulation Status           | PASS       |
-| Downstream Backpressure     | Randomized |
+| Verification Metric | Result |
+|---|---|
+| Total Words Transferred | 40 |
+| Successfully Verified Words | 40 |
+| Data Mismatches | 0 |
+| Simulation Status | PASS |
+| Downstream Backpressure | Randomized |
 
 The simulation successfully verified all 40 transferred words without data mismatches under randomized downstream backpressure.
 
@@ -230,35 +230,35 @@ The design was synthesized and implemented for the **Xilinx Artix-7 FPGA** using
 
 ### Timing Analysis
 
-| Metric                     |    Result |
-| -------------------------- | --------: |
+| Metric | Result |
+|---|---:|
 | Worst Negative Slack (WNS) | +6.725 ns |
-| Worst Hold Slack (WHS)     | +0.097 ns |
-| Failing Timing Endpoints   |         0 |
+| Worst Hold Slack (WHS) | +0.097 ns |
+| Failing Timing Endpoints | 0 |
 
 ### Clock Configuration
 
 | Clock Domain | Frequency | Clock Period |
-| ------------ | --------: | -----------: |
-| Write Clock  |   100 MHz |        10 ns |
-| Read Clock   | 66.67 MHz |        15 ns |
+|---|---:|---:|
+| Write Clock | 100 MHz | 10 ns |
+| Read Clock | 66.67 MHz | 15 ns |
 
 ### Resource Utilization
 
-| Resource   | Utilization |
-| ---------- | ----------: |
-| LUTs       |          46 |
-| Flip-Flops |          40 |
+| Resource | Utilization |
+|---|---:|
+| LUTs | 46 |
+| Flip-Flops | 40 |
 
 ### CDC Analysis
 
 The Vivado Clock Domain Crossing analysis reported:
 
-| CDC Metric                      | Result |
-| ------------------------------- | -----: |
-| Safe CDC Paths                  |      5 |
-| Unsafe CDC Paths                |      0 |
-| Synchronizers Missing ASYNC_REG |      0 |
+| CDC Metric | Result |
+|---|---:|
+| Safe CDC Paths | 5 |
+| Unsafe CDC Paths | 0 |
+| Synchronizers Missing ASYNC_REG | 0 |
 
 The reported CDC analysis showed no unsafe crossings or synchronizers missing the `ASYNC_REG` attribute.
 
@@ -272,13 +272,19 @@ Implementation and verification reports are available in the `docs/` directory.
 
 Demonstrates asynchronous write and read operations, AXI4-Stream handshaking, and randomized downstream backpressure.
 
+![Behavioral Simulation Waveform](docs/simulation_waveform.png)
+
 ### Post-Implementation Timing Summary
 
 Shows the timing analysis results obtained after FPGA implementation.
 
+![Post-Implementation Timing Summary](docs/timing_summary.png)
+
 ### Clock Domain Crossing Report
 
 Shows the CDC analysis results for the asynchronous pointer synchronization paths.
+
+![Clock Domain Crossing Report](docs/cdc_report.png)
 
 ---
 
